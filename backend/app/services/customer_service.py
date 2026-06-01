@@ -31,5 +31,12 @@ def create(db: Session, data: CustomerCreate) -> Customer:
 
 def delete(db: Session, customer_id: int) -> None:
     customer = get_by_id(db, customer_id)
-    db.delete(customer)
-    db.commit()
+    try:
+        db.delete(customer)
+        db.commit()
+    except IntegrityError:
+        db.rollback()
+        raise HTTPException(
+            status_code=409,
+            detail=f"Cannot delete '{customer.full_name}' — they have existing orders. Delete their orders first.",
+        )

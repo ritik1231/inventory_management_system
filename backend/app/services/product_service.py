@@ -45,5 +45,12 @@ def update(db: Session, product_id: int, data: ProductUpdate) -> Product:
 
 def delete(db: Session, product_id: int) -> None:
     product = get_by_id(db, product_id)
-    db.delete(product)
-    db.commit()
+    try:
+        db.delete(product)
+        db.commit()
+    except IntegrityError:
+        db.rollback()
+        raise HTTPException(
+            status_code=409,
+            detail=f"Cannot delete '{product.name}' — it is referenced in existing orders. Delete those orders first.",
+        )
