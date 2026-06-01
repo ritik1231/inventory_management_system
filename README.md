@@ -3,10 +3,10 @@
 A full-stack inventory and order management system built with FastAPI, React, and PostgreSQL.
 
 ## Live URLs
-- **Frontend:** <!-- Add Vercel URL here -->
-- **Backend API:** <!-- Add Render URL here -->
-- **API Docs (Swagger):** <!-- Add Render URL + /docs here -->
-- **Docker Hub:** <!-- Add Docker Hub image URL here -->
+- **Frontend:** https://inventory-management-system-nine-pearl.vercel.app
+- **Backend API:** https://inventory-backend-2dss.onrender.com
+- **API Docs (Swagger):** https://inventory-backend-2dss.onrender.com/docs
+- **Docker Hub:** https://hub.docker.com/r/bansalritik31/inventory-backend
 
 ---
 
